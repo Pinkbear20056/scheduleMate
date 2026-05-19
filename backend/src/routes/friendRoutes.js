@@ -1,14 +1,14 @@
-// import express from "express";
-// import { } from "../controllers/friendController.js"
-// import authMiddleware from "../middleware/auth.js"
+import express from "express";
+import { searchFriend, searchFriend, acceptFriend, myFriendList, receivedFriendList } from "../controllers/friendController.js"
+import authMiddleware from "../middleware/auth.js"
 
-// const router = express.Router();
+const router = express.Router();
 
-// router.get("/", authMiddleware, getAllFriend);
-// router.get("/:id", authMiddleware, getFriend);
-// router.post("/:email", authMiddleware, addFriend);
+router.get("/search", authMiddleware, searchFriend);
+router.post("/request", authMiddleware, requestFriend);
+router.put("/:id/accept", authMiddleware, acceptFriend);
+router.get("/", authMiddleware, myFriendList);
+router.get("/requestList", authMiddleware, receivedFriendList);
 
 
-
-
-// export default router;
+export default router;
