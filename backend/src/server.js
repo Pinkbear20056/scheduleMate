@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import rateLimiter from "./middleware/rateLimiter.js";
 import authRoutes from "./routes/authRoutes.js";
 import scheduleRoutes from "./routes/scheduleRoutes.js";
+import friendRoutes from "./routes/friendRoutes.js"
 
 dotenv.config();
 
@@ -22,7 +23,7 @@ app.use((req,res,next)=>{
 
 app.use("/api/auth", authRoutes); // login & register logic
 app.use("/api/schedules", scheduleRoutes); // schedule CRUD 
-// app.use("/api/friends", friendRoutes);  // friend adding logic
+app.use("/api/friends", friendRoutes);  // friend adding logic
 
 connectDB().then(()=>{
   app.listen(PORT, ()=>{
