@@ -150,4 +150,6 @@ This builds the frontend and serves it from the Express server alongside the API
 ## Future Plans
 - Make more mobile friendly
 - Make it possible to update schedules
+- Make group function in friends 
+- Make a function that shows available time in the selected friends
 - etc.
