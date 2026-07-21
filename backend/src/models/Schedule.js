@@ -10,9 +10,10 @@ import mongoose from "mongoose";
 // endTime
 
 const courseBlockSchema = new mongoose.Schema({
+  // online/async sections have no day or times — all three optional for courses
   day: {
     type: String,
-    required: true,
+    required: false,
     enum: ["Mon", "Tue", "Wed", "Thu", "Fri"],
   },
   course: {
@@ -29,11 +30,19 @@ const courseBlockSchema = new mongoose.Schema({
   },
   startTime: {
     type: String, // "09:00"
-    required: true,
+    required: false,
   },
   endTime: {
     type: String, // "10:30"
-    required: true,
+    required: false,
+  },
+  color: {
+    type: String, // pastel tone name, e.g. "mint"
+    required: false,
+  },
+  memo: {
+    type: String,
+    required: false,
   },
 });
 
@@ -58,6 +67,10 @@ const customBlockSchema = new mongoose.Schema({
   endTime: {
     type: String, // "10:30"
     required: true,
+  },
+  color: {
+    type: String, // pastel tone name, e.g. "mint"
+    required: false,
   },
 });
 

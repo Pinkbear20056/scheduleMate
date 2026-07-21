@@ -1,4 +1,6 @@
 import Schedule from "../models/Schedule.js";
+import User from "../models/User.js";
+import Friend from "../models/Friend.js";
 import authMiddleware from "../middleware/auth.js"
 
 // router.get("/:id", authMiddleware, getFriendSchedule);
@@ -6,15 +8,86 @@ import authMiddleware from "../middleware/auth.js"
 // router.put("/:id", authMiddleware, updateSchedule);
 // router.delete("/:id", authMiddleware, deleteSchedule);
 
+// list a user's semesters (self or accepted friend only)
+export async function getUserSemesters (req, res) {
+  try {
+    const { userId } = req.params;
+
+    const targetUser = await User.findById(userId);
+    if (!targetUser) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    if (userId !== req.user.id) {
+      const isFriend = await Friend.findOne({
+        status: "accepted",
+        $or: [
+          { requesterId: req.user.id, recipientId: userId },
+          { requesterId: userId, recipientId: req.user.id },
+        ],
+      });
+      if (!isFriend) {
+        return res.status(403).json({ message: "Unauthorized" });
+      }
+    }
+
+    const semesters = await Schedule.find({ userId }).select("semester").sort({ semester: -1 });
+    res.status(200).json(semesters);
+  } catch (error) {
+    console.error("Error in getUserSemesters controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
+// fetch by userId (self or accepted friend only) since the frontend has no way to know a schedule's own _id
+export async function getScheduleByUserId (req, res) {
+  try {
+    const { userId } = req.params;
+    const { semester } = req.query;
+
+    const targetUser = await User.findById(userId);
+    if (!targetUser) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    if (userId !== req.user.id) {
+      const isFriend = await Friend.findOne({
+        status: "accepted",
+        $or: [
+          { requesterId: req.user.id, recipientId: userId },
+          { requesterId: userId, recipientId: req.user.id },
+        ],
+      });
+      if (!isFriend) {
+        return res.status(403).json({ message: "Unauthorized" });
+      }
+    }
+
+    const query = semester ? { userId, semester } : { userId };
+    const schedule = semester
+      ? await Schedule.findOne(query)
+      : await Schedule.findOne(query).sort({ updatedAt: -1 });
+
+    if (!schedule) {
+      return res.status(404).json({ message: "Schedule not found" });
+    }
+
+    res.status(200).json(schedule);
+  } catch (error) {
+    console.error("Error in getScheduleByUserId controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+}
+
 export async function getScheduleById (req, res){
   try {
     const schedule = await Schedule.findById(req.params.id);
 
-  if (!schedule) {
-    return res.status(404).json({message: "Schedule not found"})
-  }
+    if (!schedule) {
+      return res.status(404).json({message: "Schedule not found"})
+    }
 
-  res.status(200).json(schedule);
+    res.status(200).json(schedule);
   } catch (error) {
     console.error("Error in getScheduleById controller", error);
     res.status(500).json({message: "Internal server error"});
@@ -26,17 +99,17 @@ export async function getScheduleById (req, res){
 export async function createSchedule (req, res) {
   try { 
     const userId = req.user.id; // by middleware
-  const { semester, courses, customs } = req.body;
+    const { semester, courses, customs } = req.body;
 
   // Don't allow user to create multiple schedules in a semester
-  const existingSchedule = await Schedule.findOne({userId, semester});
-  if (existingSchedule) {
-    return res.status(409).json({message: "Schedule already exsits"});
-  }
+    const existingSchedule = await Schedule.findOne({userId, semester});
+    if (existingSchedule) {
+      return res.status(409).json({message: "Schedule already exsits"});
+    }
 
-  const schedule = new Schedule({ userId, semester, courses, customs });
-  const savedSchedule = await schedule.save();
-  res.status(201).json({message: "Schedule created successfully!"});
+    const schedule = new Schedule({ userId, semester, courses, customs });
+    const savedSchedule = await schedule.save();
+    res.status(201).json({message: "Schedule created successfully!"});
 
   } catch (error) {
     console.error("Error in createSchedule controller", error);

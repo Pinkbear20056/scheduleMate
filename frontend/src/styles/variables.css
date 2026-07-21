@@ -1,0 +1,85 @@
+:root {
+  /* paper & ink */
+  --color-paper: #ffffff;
+  --color-ink: #333333;
+  --color-ink-muted: #9a9a9a;
+
+  /* pastel highlighter palette: fill + accent (very pale, bright, low saturation — UI chrome) */
+  --mint: #e2f3ea;
+  --mint-accent: #a5d6be;
+  --sky: #e1ecf7;
+  --sky-accent: #a5c6e4;
+  --blue: #dfe8f6;
+  --blue-accent: #8ca9d8;
+  --lavender: #ebe6f7;
+  --lavender-accent: #bfb2e0;
+  --pink: #f9e7ee;
+  --pink-accent: #e6bacd;
+  --yellow: #fbf6e2;
+  --yellow-accent: #e9dca8;
+
+  /* schedule-block fills: distinguishable but soft pastels (blocks only, UI stays pale) */
+  --mint-block: #d3efdf;
+  --sky-block: #d2ebf5;
+  --blue-block: #d6e2f8;
+  --lavender-block: #e4dbf6;
+  --pink-block: #f9d9e6;
+  --yellow-block: #f9efc9;
+
+  /* notebook geometry */
+  --notebook-line-height: 28px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  /* fonts */
+  --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  --font-heading: "Comfortaa", var(--font-body);
+
+  /* borders & ruled-paper lines */
+  --color-border-faint: rgba(180, 190, 205, 0.18);
+  --color-border: rgba(180, 190, 205, 0.35);
+  --color-border-strong: rgba(180, 190, 205, 0.45);
+  --color-border-input: rgba(180, 190, 205, 0.5);
+  --ruled-h-line: rgba(160, 175, 200, 0.16);
+  --ruled-v-line: rgba(220, 165, 175, 0.18);
+  --color-scrim: rgba(51, 51, 51, 0.35);
+}
+
+:root[data-theme="dark"] {
+  /* paper & ink */
+  --color-paper: #1b1c20;
+  --color-ink: #e9e7e2;
+  --color-ink-muted: #8d8f96;
+
+  /* pastel highlighter palette: fill + accent */
+  --mint: #23322b;
+  --mint-accent: #7cc9a0;
+  --sky: #212a33;
+  --sky-accent: #74add4;
+  --blue: #212632;
+  --blue-accent: #7f97d6;
+  --lavender: #272233;
+  --lavender-accent: #a996d9;
+  --pink: #2f2229;
+  --pink-accent: #d98cae;
+  --yellow: #2f2b1e;
+  --yellow-accent: #d9c069;
+
+  /* schedule-block fills */
+  --mint-block: #2f4a3d;
+  --sky-block: #253c4c;
+  --blue-block: #28345a;
+  --lavender-block: #3a2f57;
+  --pink-block: #4a2c3c;
+  --yellow-block: #4a3f22;
+
+  /* borders & ruled-paper lines */
+  --color-border-faint: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-border-input: rgba(255, 255, 255, 0.2);
+  --ruled-h-line: rgba(140, 160, 195, 0.22);
+  --ruled-v-line: rgba(210, 130, 145, 0.24);
+  --color-scrim: rgba(0, 0, 0, 0.55);
+}

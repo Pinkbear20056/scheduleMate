@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- notebook page -->
+  <rect width="512" height="512" rx="96" fill="#ffffff"/>
+  <rect width="512" height="512" rx="96" fill="none" stroke="#dce3ec" stroke-width="8"/>
+  <!-- pink margin rule -->
+  <line x1="136" y1="64" x2="136" y2="448" stroke="#e6bacd" stroke-width="10" stroke-linecap="round"/>
+  <!-- highlighter strokes -->
+  <rect x="176" y="112" width="240" height="52" rx="26" fill="#e2f3ea"/>
+  <rect x="176" y="196" width="184" height="52" rx="26" fill="#e1ecf7"/>
+  <rect x="176" y="280" width="216" height="52" rx="26" fill="#ebe6f7"/>
+  <rect x="176" y="364" width="152" height="52" rx="26" fill="#fbf6e2"/>
+  <!-- accent tips (marker ends) -->
+  <circle cx="416" cy="138" r="14" fill="#a5d6be"/>
+  <circle cx="360" cy="222" r="14" fill="#a5c6e4"/>
+  <circle cx="392" cy="306" r="14" fill="#bfb2e0"/>
+  <circle cx="328" cy="390" r="14" fill="#e9dca8"/>
+</svg>

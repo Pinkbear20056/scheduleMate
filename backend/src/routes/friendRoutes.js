@@ -1,5 +1,5 @@
 import express from "express";
-import { searchFriend, searchFriend, acceptFriend, myFriendList, receivedFriendList } from "../controllers/friendController.js"
+import { searchFriend, requestFriend, acceptFriend, myFriendList, receivedFriendList } from "../controllers/friendController.js"
 import authMiddleware from "../middleware/auth.js"
 
 const router = express.Router();

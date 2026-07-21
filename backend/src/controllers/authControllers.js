@@ -23,9 +23,13 @@ export const register = async (req, res) => {
 
     const person = new User({ name: username, email, password });
     await person.save();
-    return res.status(201).json({ person });
+    return res.status(201).json({ person: { _id: person._id, name: person.name, email: person.email } });
 
   } catch (error) {
+    if (error.name === "ValidationError") {
+      const firstError = Object.values(error.errors)[0];
+      return res.status(400).json({ message: firstError?.message || "Invalid signup data" });
+    }
     console.error("Error in register controller", error);
     res.status(500).json({message: "Internal server error"});
   }
@@ -62,8 +66,8 @@ export const login = async (req, res) => {
 };
 
 export const getAllUsers = async (req, res) => {
-  try {  
-    let users = await User.find({});
+  try {
+    let users = await User.find({}).select("name email");
     return res.status(200).json({ users });
   } catch (error) {
     console.error("Error in getAllUsers controller", error);
@@ -73,7 +77,7 @@ export const getAllUsers = async (req, res) => {
 
 export const getUser = async (req, res) => {
   try {
-    const user = await User.findById(req.params.id);
+    const user = await User.findById(req.params.id).select("name");
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -81,6 +85,60 @@ export const getUser = async (req, res) => {
   } catch (error) {
     console.error("Error in getUser controller", error);
     res.status(500).json({message: "Internal server error"});
+  }
+};
+
+export const getMe = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select("name email gridStartHour gridEndHour");
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    return res.status(200).json({ user });
+  } catch (error) {
+    console.error("Error in getMe controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
+export const updateMe = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const { name, gridStartHour, gridEndHour } = req.body;
+
+    if (name !== undefined) user.name = name;
+    if (gridStartHour !== undefined) user.gridStartHour = gridStartHour;
+    if (gridEndHour !== undefined) user.gridEndHour = gridEndHour;
+
+    if (
+      !(Number.isInteger(user.gridStartHour) && Number.isInteger(user.gridEndHour)) ||
+      user.gridStartHour < 0 || user.gridEndHour > 24 ||
+      user.gridStartHour >= user.gridEndHour
+    ) {
+      return res.status(400).json({ message: "Invalid timetable hour range" });
+    }
+
+    await user.save(); // .save() so name length validators run
+
+    return res.status(200).json({
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        gridStartHour: user.gridStartHour,
+        gridEndHour: user.gridEndHour,
+      },
+    });
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({ message: "Name must be 3-50 characters" });
+    }
+    console.error("Error in updateMe controller", error);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 

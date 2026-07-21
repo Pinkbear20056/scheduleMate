@@ -23,9 +23,17 @@ const UserSchema = new mongoose.Schema({
     password: {
         type: String,
         required: [true, 'Please provide password'],
-        minlength: 3
+        minlength: [6, 'Password must be at least 6 characters']
     },
-    
+    gridStartHour: {
+        type: Number,
+        default: 8,
+    },
+    gridEndHour: {
+        type: Number,
+        default: 22,
+    },
+
 });
 
 // automatic hash for the passwords

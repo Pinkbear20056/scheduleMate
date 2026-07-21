@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+/* ruled notebook paper: horizontal lines + one vertical margin rule, kept very subtle */
+.notebook-page {
+  min-height: 100vh;
+  background-color: var(--color-paper);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 27px,
+      var(--ruled-h-line) 27px 28px
+    ),
+    linear-gradient(
+      to right,
+      transparent 0 55px,
+      var(--ruled-v-line) 55px 57px,
+      transparent 57px
+    );
+  padding: 24px 24px 24px 72px;
+}
+
+/* soft marker stroke behind text */
+.hl-text {
+  background-image: linear-gradient(
+    100deg,
+    transparent 3%,
+    var(--hl-color, var(--mint)) 3%,
+    var(--hl-color, var(--mint)) 94%,
+    transparent 94%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 0.55em;
+  background-position: 0 80%;
+  mix-blend-mode: multiply;
+  padding: 0 0.15em;
+}
+
+/* multiply assumes a light backdrop; on dark paper it crushes the text to near-black */
+:root[data-theme="dark"] .hl-text {
+  mix-blend-mode: screen;
+}
+
+h1, h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+/* soft pill badge / tag */
+.hl-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  padding: 3px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--hl-color, var(--mint));
+}
+
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.btn {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: var(--color-ink);
+  padding: 8px 20px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--hl-color, var(--mint));
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.btn:hover {
+  filter: brightness(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.input {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-bottom: 1px solid var(--color-border-input);
+  background: transparent;
+  outline: none;
+}
+
+.input:focus {
+  border-bottom-color: var(--sky-accent);
+}
+
+a {
+  color: var(--sky-accent);
+}
+
+/* single mobile breakpoint (720px) — keep these two queries in sync */
+@media (max-width: 720px) {
+  .desktop-sidebar {
+    display: none;
+  }
+  .notebook-page {
+    padding-left: 24px; /* drop the wide margin-rule gutter on phones */
+  }
+}
+@media (min-width: 721px) {
+  .mobile-only {
+    display: none;
+  }
+}
