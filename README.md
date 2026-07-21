@@ -8,26 +8,32 @@ Comparing class schedules with friends usually means screenshotting a timetable 
 
 ## Screenshots
 **Login Page**
+<img width="2880" height="1527" alt="scheduleMate login" src="https://github.com/user-attachments/assets/dd697f76-2a58-4565-b937-a870c80642c4" />
 <br>
 <br>
 
 **Register Page**
+<img width="2880" height="1532" alt="scheduleMate registration page" src="https://github.com/user-attachments/assets/59f0ac9c-0efd-44d7-9836-0e91e53f23b4" />
 <br>
 <br>
 
 **Schedule Add/Delete Page**
+<img width="2880" height="1527" alt="scheduleMate adding schedule page" src="https://github.com/user-attachments/assets/71f5e08e-a328-4910-8c50-38739895a03b" />
 <br>
 <br>
 
 **Notification Page**
+<img width="2880" height="1515" alt="scheduleMate get notifications" src="https://github.com/user-attachments/assets/728c96a1-c303-444d-8ec6-8b113805705a" />
 <br>
 <br>
 
 **My Page**
+<img width="2880" height="1519" alt="scheduleMate edit mypage" src="https://github.com/user-attachments/assets/e4a1b1bf-cdc7-4a63-ad00-662c984f7aa6" />
 <br>
 <br>
 
 **Dark Mode**
+<img width="2880" height="1524" alt="scheduleMate darkmode" src="https://github.com/user-attachments/assets/361e06d9-df27-41db-8445-02832f8088ba" />
 <br>
 <br>
 
@@ -139,4 +145,9 @@ This builds the frontend and serves it from the Express server alongside the API
 ## Acknowledgements
 
 - JWT authentication flow (registration/login pattern) adapted from [Kuzma02/MERN-Login-And-Register-With-JSON-Web-Token](https://github.com/Kuzma02/MERN-Login-And-Register-With-JSON-Web-Token)
-- Course data provided by the [SFU Courses API](https://api.sfucourses.com) by Brian Rahadi
+- Course data are provided from the [SFU Courses API](https://api.sfucourses.com) by Brian Rahadi
+
+## Future Plans
+- Make more mobile friendly
+- Make it possible to update schedules
+- etc.
