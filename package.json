@@ -1,0 +1,22 @@
+{
+  "name": "schedulemate",
+  "version": "1.0.0",
+  "description": "Schedule Mate is a backend API for a university timetable sharing app.  \r It allows users to create an account, log in, manage their personal schedules, and add friends to view or compare timetables.",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "start": "npm run start --prefix backend"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pinkbear20056/scheduleMate.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Pinkbear20056/scheduleMate/issues"
+  },
+  "homepage": "https://github.com/Pinkbear20056/scheduleMate#readme"
+}
