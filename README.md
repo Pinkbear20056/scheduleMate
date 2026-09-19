@@ -147,6 +147,17 @@ This builds the frontend and serves it from the Express server alongside the API
 - JWT authentication flow (registration/login pattern) adapted from [Kuzma02/MERN-Login-And-Register-With-JSON-Web-Token](https://github.com/Kuzma02/MERN-Login-And-Register-With-JSON-Web-Token)
 - Course data are from the [SFU Courses API](https://api.sfucourses.com) by Brian Rahadi
 
+## License 
+
+This repository is under PolyForm Noncommercial 1.0.0 license. 
+<br>
+I was lazy to make find my friend's course schedule from the screenshot she sent me in the message.
+So I wanted to make a schedule sharing place where reduces time for students to search for each others course schedule.
+I made this with SFU course api but this codebase is for all the students in the world who are tired to find their friend's screenshot of the schedule.
+<br>
+In that sense I chose this license to prevent the situation students have to pay for using this service.
+But out of that I'd always love to see what you create from of this codebase.
+
 ## Future Plans
 - Make more mobile friendly
 - Make it possible to update schedules
