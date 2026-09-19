@@ -2,6 +2,19 @@
 
 Schedule Mate is a university timetable sharing app. It lets students build their own weekly schedule, pull real course sections directly from the SFU course catalog, and add friends to view or compare timetables side by side.
 
+## Why I Built This 
+
+When me and my friends share our course schedules, we usually share screenshots from goSFU website. One day, I wanted to check what my friend was doing, but I was too lazy to scroll all the way up to find the screenshot she sent me a long time ago. I wanted to make a digital schedule-sharing space that gathers all my friends' schedules in one place. So it reduces time searching through messy chat logs. That's why I built this project.
+<br><br>
+Although I initially made this  using the SFU Course API, this codebase is dedicated to all students around the world who are tired of scrolling message logs to find their friends' schedule screenshots. In that sense, I chose to keep this codebase **non-commercial** to prevent any situation where students are forced to pay to use a service like this. However, beyond that, I would always love to see what you create out of this codebase!
+
+## License & Attribution
+
+To protect this student benefit, this repository is licensed under the **PolyForm Noncommercial 1.0.0** license.
+
+- For Students & Non-commercial Creators: You are more than welcome to use, modify, and build upon this code to help your fellow students. If you create something non-commercial with this codebase, I would truly appreciate it if you could give me a shout-out and credit my name (`Yujin Song, github: Pinkbear20056`) as an original creator. Thank you!
+- For Commercial Entities: Any commercial use, monetized services, or corporate replication of this codebase is strictly prohibited. I'd like to keep this service free for students.
+
 ## Project Goal
 
 Comparing class schedules with friends usually means screenshotting a timetable or typing it out by hand. Schedule Mate solves this by giving each user an account, a personal editable schedule grid, and a friends list — so anyone can look up a friend's timetable and see how their weeks line up (shared free time, overlapping classes, etc.) without manual copy-pasting.
@@ -146,17 +159,6 @@ This builds the frontend and serves it from the Express server alongside the API
 
 - JWT authentication flow (registration/login pattern) adapted from [Kuzma02/MERN-Login-And-Register-With-JSON-Web-Token](https://github.com/Kuzma02/MERN-Login-And-Register-With-JSON-Web-Token)
 - Course data are from the [SFU Courses API](https://api.sfucourses.com) by Brian Rahadi
-
-## License 
-
-This repository is under PolyForm Noncommercial 1.0.0 license. 
-<br>
-I was lazy to make find my friend's course schedule from the screenshot she sent me in the message.
-So I wanted to make a schedule sharing place where reduces time for students to search for each others course schedule.
-I made this with SFU course api but this codebase is for all the students in the world who are tired to find their friend's screenshot of the schedule.
-<br>
-In that sense I chose this license to prevent the situation students have to pay for using this service.
-But out of that I'd always love to see what you create from of this codebase.
 
 ## Future Plans
 - Make more mobile friendly
