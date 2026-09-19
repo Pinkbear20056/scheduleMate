@@ -17,7 +17,7 @@ To protect this student benefit, this repository is licensed under the **PolyFor
 
 ## Project Goal
 
-Comparing class schedules with friends usually means screenshotting a timetable or typing it out by hand. Schedule Mate solves this by giving each user an account, a personal editable schedule grid, and a friends list — so anyone can look up a friend's timetable and see how their weeks line up (shared free time, overlapping classes, etc.) without manual copy-pasting.
+Comparing class schedules with friends usually means screenshotting a timetable or typing it out by hand. Schedule Mate solves this by giving each user an account, a personal editable schedule grid, and a friends list, so anyone can look up a friend's timetable and see how their weeks line up (shared free time, overlapping classes, etc.) without manual copy-pasting.
 
 ## Screenshots
 **Login Page**
