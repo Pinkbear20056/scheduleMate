@@ -159,6 +159,7 @@ This builds the frontend and serves it from the Express server alongside the API
 
 - JWT authentication flow (registration/login pattern) adapted from [Kuzma02/MERN-Login-And-Register-With-JSON-Web-Token](https://github.com/Kuzma02/MERN-Login-And-Register-With-JSON-Web-Token)
 - Course data are from the [SFU Courses API](https://api.sfucourses.com) by Brian Rahadi
+- Repo code setup from Youtuve video [MERN Stack Tutorial for Beginners with Deployment – 2025](https://www.youtube.com/watch?v=F9gB5b4jgOI) 
 
 ## Future Plans
 - Make more mobile friendly
