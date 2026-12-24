@@ -166,6 +166,8 @@ This builds the frontend and serves it from the Express server alongside the API
 Before starting v2, I reviewed the v1 back end with Claude Code and fixed two issues.
 
 - **Access control:** Any logged-in user could read another user's timetable through `GET /api/schedules/:id`. I reproduced it with a second account (`200`), added an ownership check, and confirmed the same request now returns `403`.
+<img width="2870" height="484" alt="scheduleMate v1 fix3" src="https://github.com/user-attachments/assets/159572ff-be40-4c10-95ef-0377a446493f" />
+
 - **Redis outage:** The whole app failed when the inactive Upstash Redis instance was archived, because rate limiter errors blocked every request. Requests now go through when the rate limiter is unavailable.
 
 ### Known Issues
