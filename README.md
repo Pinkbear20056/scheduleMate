@@ -161,9 +161,23 @@ This builds the frontend and serves it from the Express server alongside the API
 - Course data are from the [SFU Courses API](https://api.sfucourses.com) by Brian Rahadi
 - Repo code setup from Youtuve video [MERN Stack Tutorial for Beginners with Deployment – 2025](https://www.youtube.com/watch?v=F9gB5b4jgOI) 
 
+## v1.1 Maintenance (December 2026)
+
+Before starting v2, I reviewed the v1 back end with Claude Code and fixed two issues.
+
+- **Access control:** Any logged-in user could read another user's timetable through `GET /api/schedules/:id`. I reproduced it with a second account (`200`), added an ownership check, and confirmed the same request now returns `403`.
+- **Redis outage:** The whole app failed when the inactive Upstash Redis instance was archived, because rate limiter errors blocked every request. Requests now go through when the rate limiter is unavailable.
+
+### Known Issues
+
+- **Course search is unavailable:** The third-party SFU Courses API is currently suspended. v2 is planned to use SFU's official Course Outlines API.
+- **Weekend classes:** Saturday and Sunday sections are shown as "Online / No set time".
+
 ## Future Plans
+
 - Make more mobile friendly
 - Make it possible to update schedules
 - Make group function in friends 
 - Make a function that shows available time in the selected friends
 - etc.
+- Note (Dec 2026): The third-party SFU Courses API is currently suspended, so course search is unavailable. Migration to SFU's official Course Outlines API is planned for v2.
