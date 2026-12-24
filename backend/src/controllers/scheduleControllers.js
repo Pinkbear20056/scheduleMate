@@ -87,6 +87,11 @@ export async function getScheduleById (req, res){
       return res.status(404).json({message: "Schedule not found"})
     }
 
+    // Added: Only the user can see their own schedule
+    if (schedule.userId.toString() !== req.user.id) {
+      return res.status(403).json({ message: "Unauthorized" });
+    }
+
     res.status(200).json(schedule);
   } catch (error) {
     console.error("Error in getScheduleById controller", error);
